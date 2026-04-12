@@ -85,3 +85,7 @@ func orDone(done <-chan any, c <-chan any) <-chan any {
 	}()
 	return relayStream
 }
+
+//The core idea of orDone: it wraps any source channel into a "safe" relay that
+//automatically stops when the done channel is closed — so consumers can use a
+//simple for range loop without worrying about goroutine leaks.
